@@ -37,7 +37,7 @@ Insertion
 Default `Insertion` settings for `Story`, `Author Note`, and `Memory` are as follows:
 >**Story:** -1<br/>**Author Note:** -4<br/>**Memory:** 0
 
-Injection of Entries into context is also controlled by `Insertion`. Insertion appears to be similar to EWI. Testing will be needed to see what `Insertion` positions will be helpful given the difference in model. 
+Injection of Entries into context is also controlled by `Insertion`. Insertion appears to be similar to EWI. Testing will be needed to see what `Insertion` positions will be helpful given the difference in model. In addition, confirmation of the similarity between EWI's `[t]` and `Insertion` by someone with a more in-depth understanding of EWI will be helpful. 
 
 **Will expand on this later.**
  
