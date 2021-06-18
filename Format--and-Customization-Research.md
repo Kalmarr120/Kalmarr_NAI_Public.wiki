@@ -46,6 +46,10 @@ Injection of Entries into context is also controlled by `Insertion`. Insertion a
 
 TBD. Using regular `[ ]` encapsulation of prose until I get a better understanding of the functionality and experience of the GPT-Neo models. Likely to test **Featherlite** given the discovery of the `Priority` and `Insertion` settings.
 
+From NAI Server:
+
+>Birb suggests formatting along the lines of `{Alice; age: 25; hair: black; eyes: blue; speech(Alice): Valley girl.}`. Another suggestion is to replace `;` with `,`.
+
 ## Other Testing
 
 ### Signposts
