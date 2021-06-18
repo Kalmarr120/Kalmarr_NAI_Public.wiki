@@ -1,0 +1,53 @@
+# Format and Customization Research
+
+As a former EWI AID user, finding the best formats to inject context and exploring the ability to inject items into specific places in the context are an important part of my NAI user experience. This page contains information I have learned through testing or the work of others.
+
+Note that my preferred use case is detailed Lorebook Entries injected relatively close to the context. You can shift your use of `Insertion Position` to be similar to your use in EWI. 
+
+## Lorebook Settings
+
+The Lorebook has incredibly helpful settings for use in context injection. It is extremely customizable. These are the settings I have found to be the most useful and why. I also address some testing completed.
+
+### Priority
+
+My current recommended `Priority` for Entries is **`-200.`** Please see below for an explanation.
+
+From NAI:
+
+> Priority Entries are ordered by priority before context is built. Entries with higher priority will reserve and use tokens first. If two entries share the same priority there is no guarantee which will go first.
+
+In the Advanced Context Menu, the `Priority` for `Story`, `Author's Note`, and `Memory` are:
+> **Story:** 0<br/>**Author's Notes:** -400<br/>**Memory:** 800
+
+In practice, this means that `Author's Note` is placed at the front, then `Story`, then `Memory`. With the default `Priority` setting of 400 for Entries, the result puts Entries at the very back just in front of `Memory`. This leads to an especially problematic scenario when the higher tier `2048` tokens of mostly story overwhelms the context. 
+
+OPVAM suggested that `Priority` for Lorebook Entries should be set to `0` to avoid placing them in the back of the context with `Memory`. Upon testing, `0` worked. However, there was a side effect. Due to `0` being the same `Priority` as `Story`, I found that sometimes the `Story` and Entries would conflict with where they entered the context. Some generations would put all of the Entries at the very front, literally in front of the output. Others would split an output into two and put them in different parts of the context.
+
+My solution to this problem was to set the `Priority` to **`-200.`** This places the entries essentially where directed by the `Injection` setting, as it sets Entries to a higher priority than `Story` or `Memory`. 
+
+### Insertion
+
+My current recommended `Insertion` setting for entries is based on usage of `[t=x]` in EWI. Replace `[t=x]` with `-x`. For example, if you used `[t=9]` as a key for something such as `Theme:`, you could make a similar entry in NAI with `Insertion: -9`. 
+
+From NAI:
+
+> The location the entry will be inserted into the context. 0 is the very top of the context, 1 is one unit down, 2 is two units down etc. Negative numbers will count from the bottom of the context starting with -1 at the very bottom, making -2 one unit up, -3 two units up etc.
+Insertion
+
+Default `Insertion` settings for `Story`, `Author Note`, and `Memory` are as follows:
+>**Story:** -1<br/>**Author Note:** -4<br/>**Memory:** 0
+
+Injection of Entries into context is also controlled by `Insertion`. Insertion appears to be similar to EWI. Testing will be needed to see what `Insertion` positions will be helpful given the difference in model. 
+
+**Will expand on this later.**
+ 
+
+## Format Testing
+
+TBD. Using regular `[ ]` encapsulation of prose until I get a better understanding of the functionality and experience of the GPT-Neo models. Likely to test **Featherlite** given the discovery of the `Priority` and `Insertion` settings.
+
+## Other Testing
+
+### Signposts
+
+Testing injection of signposts, `<<•>>>>`, in various places in the context. Results TBD.
