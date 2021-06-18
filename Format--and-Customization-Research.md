@@ -48,7 +48,7 @@ TBD. Using regular `[ ]` encapsulation of prose until I get a better understandi
 
 From NAI Server:
 
->Birb suggests formatting along the lines of `{Alice; age: 25; hair: black; eyes: blue; speech(Alice): Valley girl.}`. Another suggestion is to replace `;` with `,`.
+>Birb suggests formatting along the lines of `{Alice; age: 25; hair: black; eyes: blue; speech(Alice): Valley girl.}`. Another suggestion is to use `,` with multiple values.
 
 ## Other Testing
 
