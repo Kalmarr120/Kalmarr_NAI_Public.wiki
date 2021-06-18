@@ -50,6 +50,12 @@ From NAI Server:
 
 >Birb suggests formatting along the lines of `{Alice; age: 25; hair: black; eyes: blue; speech(Alice): Valley girl.}`. Another suggestion is to use `,` with multiple values.
 
+## Story Settings
+
+From Monky (NAID)
+
+>For 2.7b/Calliope, top k of 45 and nucleus sampling of 0.875 seem to be the strongest tweaks for consistency from WI without delving into uncreative/not looping. Haven't been able to nail down how many tokens Calliope can sustain for yet.
+
 ## Other Testing
 
 ### Signposts
