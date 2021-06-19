@@ -4,6 +4,8 @@ As a former EWI AID user, finding the best formats to inject context and explori
 
 Note that my preferred use case is detailed Lorebook Entries injected relatively close to the context. You can shift your use of `Insertion Position` to be similar to your use in EWI. 
 
+Testing will not always be described in significant detail, e.g. always including percentage of success/failure for certain things. At this stage, my goal is to test general ways of improving output.
+
 ## Lorebook Settings
 
 The Lorebook has incredibly helpful settings for use in context injection. It is extremely customizable. These are the settings I have found to be the most useful and why. I also address some testing completed.
@@ -41,18 +43,47 @@ Injection of Entries into context is also controlled by `Insertion`. Insertion a
 
 **Will expand on this later.**
  
-
 ## Format Testing
 
 TBD. Using regular `[ ]` encapsulation of prose until I get a better understanding of the functionality and experience of the GPT-Neo models. Likely to test **Featherlite** given the discovery of the `Priority` and `Insertion` settings.
+
+### Current To-do for Format Testing
+
+**1. `[ ]` Prose Format**
+
+TBC
+
+**2. `{ }` Prose Format**
+
+TBC
+
+**3. Featherlite**
+
+TBC
+
+**4. Futureman**
+
+TBC
+
+**5. Cat<nip>
+
+TBC
+
+**6. caveman-adjacent**
+
+TBC
+
+### Miscellaneous
 
 From NAI Server:
 
 >Birb suggests formatting along the lines of `{Alice; age: 25; hair: black; eyes: blue; speech(Alice): Valley girl.}`. Another suggestion is to use `,` with multiple values.
 
+Tested Birb's suggested formatting. Some issues with intra-mixing entry information, but no significant leakage outside. Will want to test with different separators. `≡` could be viable. Will also test with `< >` encapsulation, similar to Cat<nip>, e.g. `hair<black& short>`. Results will be described here.
+
 ## Story Settings
 
-From Monky (NAID)
+From Monky (NAID):
 
 >For 2.7b/Calliope, top k of 45 and nucleus sampling of 0.875 seem to be the strongest tweaks for consistency from WI without delving into uncreative/not looping. Haven't been able to nail down how many tokens Calliope can sustain for yet.
 
@@ -60,4 +91,8 @@ From Monky (NAID)
 
 ### Signposts
 
-Testing injection of signposts, `<<•>>>>`, in various places in the context. Results TBD.
+Testing injection of signposts, `<<•>>>>`, in various places in the context.
+
+During attempted break testing and play testing, I have not seen a noticeable effect from using signposts. Of interest, the AI seems to at least partially be aware of them as story breakers. `<<•>>>>` leaked relatively frequently, but when it did it was almost universally placed at a point breaking the story into a new section. 
+
+Research on signposts will be held until I am able to fully understand the effect of the available settings on output.
