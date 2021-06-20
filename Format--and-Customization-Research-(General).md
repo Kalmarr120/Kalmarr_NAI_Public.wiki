@@ -47,6 +47,8 @@ Injection of Entries into context is also controlled by `Insertion`. Insertion a
 
 TBD. Using regular `[ ]` encapsulation of prose until I get a better understanding of the functionality and experience of the GPT-Neo models. Likely to test **Featherlite** given the discovery of the `Priority` and `Insertion` settings.
 
+Monky research in NAI Discord suggests that keeping lines to 20 tokens then separating new lines seems to work well. Will follow up with my own testing.
+
 ### Current To-do for Format Testing
 
 **1. `[ ]` Prose Format**
