@@ -98,3 +98,10 @@ Testing injection of signposts, `<<•>>>>`, in various places in the context.
 During attempted break testing and play testing, I have not seen a noticeable effect from using signposts. Of interest, the AI seems to at least partially be aware of them as story breakers. `<<•>>>>` leaked relatively frequently, but when it did it was almost universally placed at a point breaking the story into a new section. 
 
 Research on signposts will be held until I am able to fully understand the effect of the available settings on output.
+
+### "Director" Entries
+
+There appears to be some potential benefit with "director" entries, which are short entries telling the AI what to do. These include things like:
+>```[ Do: take the book]```
+
+>```[ Describe in prose]```
