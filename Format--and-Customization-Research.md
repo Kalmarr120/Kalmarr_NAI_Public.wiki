@@ -12,7 +12,21 @@ The Lorebook has incredibly helpful settings for use in context injection. It is
 
 ### Priority
 
-My current recommended `Priority` for Entries is **`-200.`** Please see below for an explanation.
+I have updated my suggestion to use `-200` for `Priority`. Instead, I recommend the following, proposed by OPVAM:
+
+| Position | Priority | Reserve | Type                                    |
+| -------- | -------- | ------- | --------------------------------------- |
+| -12      | -300     | 200     | Memory                                  |
+| -10      | -500     | 100     | Lore: Places, Races, Concepts, Factions |
+| -8       | -200     | 100     | Lore: Editor's Note                     |
+| -6       | -400     | 100     | Lore: Characters                        |
+| -4       | -100     | 200     | Author's Note                           |
+| 0        | 0        | 512     | Story                                   |
+
+From OPVAM:
+>In this example the Editor's Note would be populated with the various Writing Style, Genre etc for high-level story structure.  Author's Note would be repurposed as an easy way to steer the story (ie, Rating, In this scene xyz happens..).
+
+**Older information:** 
 
 From NAI:
 
