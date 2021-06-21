@@ -12,19 +12,22 @@ The Lorebook has incredibly helpful settings for use in context injection. It is
 
 ### Priority
 
-I have updated my suggestion to use `-200` for `Priority`. Instead, I recommend the following, proposed by OPVAM:
+I have updated my suggestion to use `-200` for `Priority`. Instead, I recommend the following, proposed by OPVAM (and updated June 21):
 
 | Position | Priority | Reserve | Type                                    |
 | -------- | -------- | ------- | --------------------------------------- |
-| -12      | -300     | 200     | Memory                                  |
-| -10      | -500     | 100     | Lore: Places, Races, Concepts, Factions |
-| -8       | -200     | 100     | Lore: Editor's Note                     |
-| -6       | -400     | 100     | Lore: Characters                        |
-| -4       | -100     | 200     | Author's Note                           |
+| -12      | -100     | 200     | Memory                                  |
+| -10      | -200     | 100     | Lore: Concepts                          |
+| -10      | -300     | 100     | Lore: Races                             |
+| -10      | -400     | 100     | Lore: Places                            |
+| -10      | -500     | 100     | Lore: Factions                          |
+| -8       | -600     | 200     | Lore: Story Overview (forced active)    |
+| -6       | -700     | 100     | Lore: Characters                        |
+| -4       | -800     | 200     | Author's Note                           |
 | 0        | 0        | 512     | Story                                   |
 
 From OPVAM:
->In this example the Editor's Note would be populated with the various Writing Style, Genre etc for high-level story structure.  Author's Note would be repurposed as an easy way to steer the story (ie, Rating, In this scene xyz happens..).
+>In this example the [Story Overview] (Editor's note replaced) would be populated with the various Writing Style, Genre etc for high-level story structure.  Author's Note would be repurposed as an easy way to steer the story (ie, Rating, In this scene xyz happens..).
 
 **Older information:** 
 
