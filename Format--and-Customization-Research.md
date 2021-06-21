@@ -77,6 +77,8 @@ Initial testing did not show `{ }` as superior to `[ ]`. Will need to devote fur
 
 Featherlite was beset by various leaking problems. If it is to be successful, revisions may be necessary. Must test with alternative bullet types, banned tokens, triple bar, etc.
 
+Further testing of Featherlite, specifically using OPVAM's positioning, has seen some success. In 40 generations break testing wolfkin, there were no serious leaks of formatting, and only one compressed word. While the outputs made a little less sense than the alternative caveman formatting, there may be an opportunity for word choice adjustment. Additional testing with alternative words will be needed.
+
 **4. Futureman**
 
 TBC
