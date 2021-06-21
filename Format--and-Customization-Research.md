@@ -59,7 +59,7 @@ Injection of Entries into context is also controlled by `Insertion`. Insertion a
  
 ## Format Testing
 
-TBD. Using regular `[ ]` encapsulation of prose until I get a better understanding of the functionality and experience of the GPT-Neo models. Likely to test **Featherlite** given the discovery of the `Priority` and `Insertion` settings.
+Update: format testing so far is showing that use of encapsulation `[ .]` appears to work well, and works when combined with caveman. E.g.: `[ Mark age 30 male tall he skilled knight.]' 
 
 Monky research in NAI Discord suggests that keeping lines to 20 tokens then separating new lines seems to work well. Will follow up with my own testing.
 
@@ -67,25 +67,21 @@ Monky research in NAI Discord suggests that keeping lines to 20 tokens then sepa
 
 **1. `[ ]` Prose Format**
 
-TBC
+So far the current preference. See above. 
 
 **2. `{ }` Prose Format**
 
-TBC
+Initial testing did not show `{ }` as superior to `[ ]`. Will need to devote further time to review.
 
 **3. Featherlite**
 
-TBC
+Featherlite was beset by various leaking problems. If it is to be successful, revisions may be necessary. Must test with alternative bullet types, banned tokens, triple bar, etc.
 
 **4. Futureman**
 
 TBC
 
 **5. Cat<nip>
-
-TBC
-
-**6. caveman-adjacent**
 
 TBC
 
