@@ -1,5 +1,7 @@
 # Format and Customization Research
 
+_Note: going to move this to a research document in the main repository. Will leave wiki for finalized suggestions after this initial research phase is over._
+
 As a former EWI AID user, finding the best formats to inject context and exploring the ability to inject items into specific places in the context are an important part of my NAI user experience. This page contains information I have learned through testing or the work of others.
 
 Note that my preferred use case is detailed Lorebook Entries injected relatively close to the context. You can shift your use of `Insertion Position` to be similar to your use in EWI. 
@@ -62,7 +64,9 @@ Injection of Entries into context is also controlled by `Insertion`. Insertion a
  
 ## Format Testing
 
-Update: format testing so far is showing that use of encapsulation `[ .]` appears to work well, and works when combined with caveman. E.g.: `[ Mark age 30 male tall he skilled knight.]' 
+Update: As mentioned below, with `[ ]` instead of `•`, Featherlite appears to work. Further testing is needed, but results have so far been promising.
+
+Format testing so far is showing that use of encapsulation `[ .]` appears to work well, and works when combined with caveman. E.g.: `[ Mark age 30 male tall he skilled knight.]' 
 
 Monky research in NAI Discord suggests that keeping lines to 20 tokens then separating new lines seems to work well. Will follow up with my own testing.
 
@@ -74,13 +78,15 @@ So far the current preference. See above.
 
 **2. `{ }` Prose Format**
 
-Initial testing did not show `{ }` as superior to `[ ]`. Will need to devote further time to review.
+Initial testing did not show `{ }` as superior to `[ ]`. Will need to devote further time to review, but unlikely to continue. 
 
 **3. Featherlite**
 
-Featherlite was beset by various leaking problems. If it is to be successful, revisions may be necessary. Must test with alternative bullet types, banned tokens, triple bar, etc.
+*June 22 2021 update*:
 
-Further testing of Featherlite, specifically using OPVAM's positioning, has seen some success. In 40 generations break testing wolfkin, there were no serious leaks of formatting, and only one compressed word. While the outputs made a little less sense than the alternative caveman formatting, there may be an opportunity for word choice adjustment. Additional testing with alternative words will be needed.
+Revising previous notes about issues with Featherlite. Featherlite appears to be promising especially with `[ ]` encapsulation rather than `•`. So far, results have been highly accurate, with few leaks. Only one major leak of the format in over 100 tests. There were some leaks between entries--such as replacing once character's eye colour with another.
+
+Earlier testing of Featherlite, specifically using OPVAM's positioning, has seen some success. In 40 generations break testing wolfkin, there were no serious leaks of formatting, and only one compressed word. While the outputs made a little less sense than the alternative caveman formatting, there may be an opportunity for word choice adjustment. Additional testing with alternative words will be needed.
 
 **4. Futureman**
 
@@ -90,11 +96,15 @@ TBC
 
 TBC
 
+**6. JSON/Python-like
+
+TBC
+
 ### Miscellaneous
 
 From NAI Server:
 
->Birb suggests formatting along the lines of `{Alice; age: 25; hair: black; eyes: blue; speech(Alice): Valley girl.}`. Another suggestion is to use `,` with multiple values.
+>Birb suggests formatting along the lines of `{Alice; age: 25; hair: black; eyes: blue; speech(Alice): Valley girl.}`. Another suggestion is to use `,` with multiple values. _(June 22, 2021: This may be out of date based on recent research)._
 
 Tested Birb's suggested formatting. Some issues with intra-mixing entry information, but no significant leakage outside. Will want to test with different separators. `≡` could be viable. Will also test with `< >` encapsulation, similar to Cat<nip>, e.g. `hair<black& short>`. Results will be described here.
 
@@ -117,6 +127,9 @@ Research on signposts will be held until I am able to fully understand the effec
 ### "Director" Entries
 
 There appears to be some potential benefit with "director" entries, which are short entries telling the AI what to do. These include things like:
+
 >```[ Do: take the book]```
 
 >```[ Describe in prose]```
+
+I have not conducted enough research into this to comment. 
