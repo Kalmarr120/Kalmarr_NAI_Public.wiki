@@ -1,18 +1,45 @@
 # Format and Customization Research
 
-_Note: moved research to [this document](https://github.com/Kalmarr120/Kalmarr_NAI_Public/blob/eaef06fd3e1f7f4b6337af23648d52399967f72b/main_NAI_research_document.md) for easier editing._
+_Note: moved research to [this document](https://github.com/Kalmarr120/Kalmarr_NAI_Public/blob/eaef06fd3e1f7f4b6337af23648d52399967f72b/main_NAI_research_document.md) for easier editing. I will occasionally update this page with the most recent version of that document, but it may be out of date. Most recent revision on June 23, 2021._
 
-As a former EWI AID user, finding the best formats to inject context and exploring the ability to inject items into specific places in the context are an important part of my NAI user experience. This page contains information I have learned through testing or the work of others.
+# Format and Customization Research
 
-Note that my preferred use case is detailed Lorebook Entries injected relatively close to the context. You can shift your use of `Insertion Position` to be similar to your use in EWI. 
+- [Format and Customization Research](#format-and-customization-research)
+  - [1. Lorebook Settings](#1-lorebook-settings)
+    - [1.1 Priority](#11-priority)
+    - [1.2 Insertion](#12-insertion)
+  - [2. Format Testing](#2-format-testing)
+    - [2.1 Featherlite Testing](#21-featherlite-testing)
+    - [2.2 Current To-do for Format Testing](#22-current-to-do-for-format-testing)
+      - [2.2(a) `[ ]` Prose Format](#22a---prose-format)
+      - [2.2(b) `{ }` Prose Format](#22b---prose-format)
+      - [2.2(c) Futureman](#22c-futureman)
+      - [2.2(d) Cat[nip]](#22d-catnip)
+      - [2.2(e) JSON/Python-like](#22e-jsonpython-like)
+    - [2.3 Miscellaneous](#23-miscellaneous)
+  - [3. Story Settings](#3-story-settings)
+  - [4. Author's Notes (TBC)](#4-authors-notes-tbc)
+    - [4.1 Writing Styles](#41-writing-styles)
+    - [4.2 Genres, Themes, Etc.](#42-genres-themes-etc)
+    - [4.3 Other Uses](#43-other-uses)
+  - [5. Other Testing](#5-other-testing)
+    - [5.1 Signposts](#51-signposts)
+    - [5.2 "Director" Entries](#52-director-entries)
+    - [5.3 Scene Separators](#53-scene-separators)
+      - [5.3(a) Asterix Separator](#53a-asterix-separator)
+      - [5.3(b) `<|endoftext|>` Separator](#53b-endoftext-separator)
+
+As a former EWI AID user, finding the best formats to inject context and exploring the ability to inject items into specific places in the context are an important part of my NAI user experience. This page contains information I have learned through testing or the work of others. I will try to credit the original discoverer where possible. Please feel free to reach out on Discord if you believe credit is misattributed.
+
+Note that my preferred use case is detailed Lorebook Entries injected relatively close to the context. You can shift your use of `Insertion Position` to be similar to your use in EWI. I speak in further detail in the sections below.
 
 Testing will not always be described in significant detail, e.g. always including percentage of success/failure for certain things. At this stage, my goal is to test general ways of improving output.
 
-## Lorebook Settings
+## 1. Lorebook Settings
 
 The Lorebook has incredibly helpful settings for use in context injection. It is extremely customizable. These are the settings I have found to be the most useful and why. I also address some testing completed.
 
-### Priority
+### 1.1 Priority
 
 I have updated my suggestion to use `-200` for `Priority`. Instead, I recommend the following, proposed by OPVAM (and updated June 21):
 
@@ -28,79 +55,86 @@ I have updated my suggestion to use `-200` for `Priority`. Instead, I recommend 
 | -4       | -800     | 200     | Author's Note                           |
 | 0        | 0        | 512     | Story                                   |
 
-From OPVAM:
->In this example the [Story Overview] (Editor's note replaced) would be populated with the various Writing Style, Genre etc for high-level story structure.  Author's Note would be repurposed as an easy way to steer the story (ie, Rating, In this scene xyz happens..).
+From OPVAM (_New from June 22, 2021_):
+> Pretty much breaking your author's notes into 2 parts.  Story Overview (used to be called Editor's Note) would contain high-level story plot, style, genre, theme etc.. Then you can use your Author's note to steer the story.  For example if you wanted an action story with bits of romance your AN would contain this most of the time [ Writing Style: exciting.  Genre: action] then change it to [ Genre: romance.] or something like that.
 
-**Older information:** 
+Testing has shown this method to be excellent, both in terms of accuracy and quality of outputs.
+
+I will be working with priority/insertion as part of testing for Featherlite, and may deviate from this system. I will include that information under [Featherlite](#21-featherlite-testing).
+
+**Older information:**
 
 From NAI:
 
 > Priority Entries are ordered by priority before context is built. Entries with higher priority will reserve and use tokens first. If two entries share the same priority there is no guarantee which will go first.
 
-In the Advanced Context Menu, the `Priority` for `Story`, `Author's Note`, and `Memory` are:
+In the default Advanced Context Menu, the `Priority` for `Story`, `Author's Note`, and `Memory` are:
 > **Story:** 0<br/>**Author's Notes:** -400<br/>**Memory:** 800
 
-In practice, this means that `Author's Note` is placed at the front, then `Story`, then `Memory`. With the default `Priority` setting of 400 for Entries, the result puts Entries at the very back just in front of `Memory`. This leads to an especially problematic scenario when the higher tier `2048` tokens of mostly story overwhelms the context. 
+In practice, this means that `Author's Note` is placed at the front, then `Story`, then `Memory`. With the default `Priority` setting of 400 for Entries, the result puts Entries at the very back just in front of `Memory`. This leads to an especially problematic scenario when the higher tier `2048` tokens of mostly story overwhelms the context.
 
 OPVAM suggested that `Priority` for Lorebook Entries should be set to `0` to avoid placing them in the back of the context with `Memory`. Upon testing, `0` worked. However, there was a side effect. Due to `0` being the same `Priority` as `Story`, I found that sometimes the `Story` and Entries would conflict with where they entered the context. Some generations would put all of the Entries at the very front, literally in front of the output. Others would split an output into two and put them in different parts of the context.
 
-My solution to this problem was to set the `Priority` to **`-200.`** This places the entries essentially where directed by the `Injection` setting, as it sets Entries to a higher priority than `Story` or `Memory`. 
+My solution to this problem was to set the `Priority` to **`-200.`** This places the entries essentially where directed by the `Injection` setting, as it sets Entries to a higher priority than `Story` or `Memory`.
 
-### Insertion
+### 1.2 Insertion
 
-My current recommended `Insertion` setting for entries is based on usage of `[t=x]` in EWI. Replace `[t=x]` with `-x`. For example, if you used `[t=9]` as a key for something such as `Theme:`, you could make a similar entry in NAI with `Insertion: -9`. 
+ `Insertion` setting for entries is similar to usage of `[t=x]` in EWI. Replace `[t=x]` with `-x`. For example, if you used `[t=9]` as a key for something such as `Theme:`, you could make a similar entry in NAI with `Insertion: -9`.
+
+ My recommended insertion settings are above, under OPVAM's general lorebook settings.
 
 From NAI:
 
 > The location the entry will be inserted into the context. 0 is the very top of the context, 1 is one unit down, 2 is two units down etc. Negative numbers will count from the bottom of the context starting with -1 at the very bottom, making -2 one unit up, -3 two units up etc.
-Insertion
 
 Default `Insertion` settings for `Story`, `Author Note`, and `Memory` are as follows:
->**Story:** -1<br/>**Author Note:** -4<br/>**Memory:** 0
 
-Injection of Entries into context is also controlled by `Insertion`. Insertion appears to be similar to EWI. Testing will be needed to see what `Insertion` positions will be helpful given the difference in model. In addition, confirmation of the similarity between EWI's `[t]` and `Insertion` by someone with a more in-depth understanding of EWI will be helpful. 
+> - **Story:** -1
+> - **Author Note:** -4
+> - **Memory:** 0
 
-**Will expand on this later.**
- 
-## Format Testing
+_To be expanded on later._
 
-Update: As mentioned below, with `[ ]` instead of `•`, Featherlite appears to work. Further testing is needed, but results have so far been promising.
+## 2. Format Testing
 
-Format testing so far is showing that use of encapsulation `[ .]` appears to work well, and works when combined with caveman. E.g.: `[ Mark age 30 male tall he skilled knight.]' 
+_June 22, 2021 update_: As mentioned below, with `[ ]` instead of `•`, Featherlite appears to work. Further testing is needed, but results have so far been promising.
 
-Monky research in NAI Discord suggests that keeping lines to 20 tokens then separating new lines seems to work well. Will follow up with my own testing.
+Format testing so far has shown that use of encapsulation `[ .]` or just `[ ]` appears to work well, and works when combined with caveman. E.g.: `[ Mark age 30 male tall he skilled knight]`.
 
-### Current To-do for Format Testing
+Monky research in NAI Discord suggests that keeping lines to 20 tokens then separating new lines seems to work well.
 
-**1. `[ ]` Prose Format**
+- I have confirmed that 20 tokens or less for new lines appears to be preferable for entries. Reinforcing entries with names on each line is important.
+- Alternative formatting in the form of JSON/python-like formats may not need this line-splitting method.
 
-So far the current preference. See above. 
+### 2.1 Featherlite Testing
 
-**2. `{ }` Prose Format**
+Rinter, the creator of Featherlite, has a wiki that can be found here with all the up to date information on the format in NAI: [Rinter's Featherlite Wiki](https://github.com/RinterWaptor/NAI-research/wiki).
 
-Initial testing did not show `{ }` as superior to `[ ]`. Will need to devote further time to review, but unlikely to continue. 
+Initial testing of Featherlite was not necessary promising, due to leaking issues. However, with `•` swapped for `[ ]`, leaking has been tamped down to a minimum and outputs appear to be of good quality. As I did significant amounts of my research using Featherlite in AID, I intend to spend most of my time studying it and ways it can by used in NAI. Initial research will be contained in this document, but I may draft a separate document in the future should using this one become unweildy.
 
-**3. Featherlite**
+### 2.2 Current To-do for Format Testing
 
-*June 22 2021 update*:
+#### 2.2(a) `[ ]` Prose Format
 
-Revising previous notes about issues with Featherlite. Featherlite appears to be promising especially with `[ ]` encapsulation rather than `•`. So far, results have been highly accurate, with few leaks. Only one major leak of the format in over 100 tests. There were some leaks between entries--such as replacing once character's eye colour with another.
+So far the current preference, with caveman type prose. See above.
 
-Earlier testing of Featherlite, specifically using OPVAM's positioning, has seen some success. In 40 generations break testing wolfkin, there were no serious leaks of formatting, and only one compressed word. While the outputs made a little less sense than the alternative caveman formatting, there may be an opportunity for word choice adjustment. Additional testing with alternative words will be needed.
+#### 2.2(b) `{ }` Prose Format
 
-**4. Futureman**
+Initial testing did not show `{ }` as superior to `[ ]`. Will need to devote further time to review, but unlikely to continue. So far this method of encapsulation appears to have been dropped by serious testers, outside of JSON.
 
-TBC
-
-**5. Cat<nip>
+#### 2.2(c) Futureman
 
 TBC
 
-**6. JSON/Python-like
+#### 2.2(d) Cat[nip]
 
 TBC
 
-### Miscellaneous
+#### 2.2(e) JSON/Python-like
+
+TBC
+
+### 2.3 Miscellaneous
 
 From NAI Server:
 
@@ -108,28 +142,82 @@ From NAI Server:
 
 Tested Birb's suggested formatting. Some issues with intra-mixing entry information, but no significant leakage outside. Will want to test with different separators. `≡` could be viable. Will also test with `< >` encapsulation, similar to Cat<nip>, e.g. `hair<black& short>`. Results will be described here.
 
-## Story Settings
+## 3. Story Settings
 
 From Monky (NAID):
 
 >For 2.7b/Calliope, top k of 45 and nucleus sampling of 0.875 seem to be the strongest tweaks for consistency from WI without delving into uncreative/not looping. Haven't been able to nail down how many tokens Calliope can sustain for yet.
 
-## Other Testing
+Additional information will need to be added here. Currently, I am using Jarel's generation settings (available on NAI discord).
 
-### Signposts
+## 4. Author's Notes (TBC)
 
-Testing injection of signposts, `<<•>>>>`, in various places in the context.
+_To be completed_
 
-During attempted break testing and play testing, I have not seen a noticeable effect from using signposts. Of interest, the AI seems to at least partially be aware of them as story breakers. `<<•>>>>` leaked relatively frequently, but when it did it was almost universally placed at a point breaking the story into a new section. 
+### 4.1 Writing Styles
+
+TBC
+
+### 4.2 Genres, Themes, Etc.
+
+TBC
+
+### 4.3 Other Uses
+
+TBC
+
+## 5. Other Testing
+
+TBC
+
+### 5.1 Signposts
+
+_Research on this is paused._
+
+Tested injection of signposts, `<<•>>>>`, in various places in the context.
+
+During attempted break testing and play testing, I have not seen a noticeable effect from using signposts. Of interest, the AI seems to at least partially be aware of them as story breakers. `<<•>>>>` leaked relatively frequently, but when it did it was almost universally placed at a point breaking the story into a new section.
 
 Research on signposts will be held until I am able to fully understand the effect of the available settings on output.
 
-### "Director" Entries
+Others have reported that signposts seem to have no benefit and/or have significant problems with leaking.
+
+### 5.2 "Director" Entries
 
 There appears to be some potential benefit with "director" entries, which are short entries telling the AI what to do. These include things like:
 
->```[ Do: take the book]```
+```
+[ Do: take the book]
+```
 
->```[ Describe in prose]```
+```
+[ Describe in prose]
+```
 
-I have not conducted enough research into this to comment. 
+I have not conducted enough research into this to comment on its usefulness at this time. Initial testing shows that `[ Describe in prose]` may have an effect on how the AI outputs information from Lorebook entries.
+
+Some people on NAI Discord report usefulness from this. In particular, the first `[ Do: x]` and similar (`[ Use: x]`, `[ Event: x]`) etc. appear to be able to significantly affect output in a desirable way.
+
+### 5.3 Scene Separators
+
+I have done minor work on scene separators, and otherwise have tested other scene separators recommended on the NAI Discord.
+
+#### 5.3(a) Asterix Separator
+
+Asterix separators for scenes appears to be relatively powerful, especially combined with newlines. In break testing within an NSFW scene, inputting only a newline, `***`, another newline, and `Mark`, I was getting results such as:
+
+```
+[Lewd stuff]
+
+***
+
+Mark woke up the next morning feeling refreshed and rested. He felt like he had a new lease on life. It was a perfect start to a wonderful weekend.
+```
+
+An issue that may occur with adding newlines is that the AI may output newlines itself in future generations. Play testing will be necessary to see if this impact is too strong to recommend using `***`. 
+
+#### 5.3(b) `<|endoftext|>` Separator
+
+I have performed some testing on the `<|endoftext|>` string that is inputted occasionally into stories, and saw some success. 
+
+_I will update this section with results._
