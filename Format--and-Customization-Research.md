@@ -1,6 +1,11 @@
 # Format and Customization Research
 
+<details>
+<summary> Contents </summary>
+
+## Table of Contents
 - [Format and Customization Research](#format-and-customization-research)
+  - [Table of Contents](#table-of-contents)
   - [1. Lorebook Settings](#1-lorebook-settings)
     - [1.1 Priority](#11-priority)
     - [1.2 Insertion](#12-insertion)
@@ -27,6 +32,8 @@
       - [**5.3(a) Asterix Separator**](#53a-asterix-separator)
       - [**5.3(b) `<|endoftext|>` Separator**](#53b-endoftext-separator)
 
+</details>
+<br>
 As a former EWI AID user, finding the best formats to inject context and exploring the ability to inject items into specific places in the context are an important part of my NAI user experience. This page contains information I have learned through testing or the work of others. I will try to credit the original discoverer where possible. Please feel free to reach out on Discord if you believe credit is misattributed.
 
 Note that my preferred use case is detailed Lorebook Entries injected relatively close to the context. You can shift your use of `Insertion Position` to be similar to your use in EWI. I speak in further detail in the sections below.
