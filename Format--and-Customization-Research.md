@@ -1,6 +1,6 @@
 # Format and Customization Research
 
-_Note: going to move this to a research document in the main repository. Will leave wiki for finalized suggestions after this initial research phase is over._
+_Note: moved research to [this document](https://github.com/Kalmarr120/Kalmarr_NAI_Public/blob/eaef06fd3e1f7f4b6337af23648d52399967f72b/main_NAI_research_document.md) for easier editing._
 
 As a former EWI AID user, finding the best formats to inject context and exploring the ability to inject items into specific places in the context are an important part of my NAI user experience. This page contains information I have learned through testing or the work of others.
 
