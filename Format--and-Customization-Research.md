@@ -53,7 +53,9 @@
 </details>
 <br>
 
-_Update (July 8, 2021): With the introduction of the `prefix` feature, I will need to reassess certain things like `Writing Style` and `Author` in `Author's Note`. The document should be essentially up to date with my most recent findings. I do not know when the next major update will be, due to the release of the prefix feature, but will try to ensure that important discoveries are added._
+_Update (July 21, 2021): I previously noted that I would reassess `Writing Style` and `Author` in the `Author's Note` after the intorduction of the `AI Modules` options. I have performed thousands of generations of tests in the meantime, and I do not recommend any changes at this time. I have also found that many of the options are not helpful for my purposes. I found that, besides `Default`, `Naval` and `HP Lovecraft` have a largely beneficial effect on output._
+
+With the introduction of the `prefix` feature, I will need to reassess certain things like `Writing Style` and `Author` in `Author's Note`. The document should be essentially up to date with my most recent findings. I do not know when the next major update will be, due to the release of the prefix feature, but will try to ensure that important discoveries are added._
 
 Welcome to my Novel AI (NAI) primary research, testing, and information document.
 
@@ -466,13 +468,11 @@ Testing of regular prose did not yield success for my use case, either with out 
 
 ### 3.1 Generation Settings
 
-_Note: significant discussions on these settings are ongoing and recommendation is likely to change._
-
-I have been working on finding ideal settings for many of the methods used in this guide. Generation settings are probably the most difficult and yet one of the most impactful of the available ways of influencing outputs in NAI. This is a rough estimate of the settings working for me, based on my own experimentation and thoughts from researchers such as Monky and Rinter. I currently recommend an approximation of the following:
+I have tested the new generation setting defaults and I currently recommend `Optimal Whitepaper` primarily. `Vegetables` is also acceptable. `Optimal Whitepaper` provides a good balance of creativity and coherence.
 
 **KALMARR SETTINGS**
 
-_Update (July 13):_ I am working on an alternative to these settings, using some adjustments to the repetition penalty. I am now using OccultSage's research tool to generate significant numbers of outputs from each combination in order to assess reasonable ranges for the rep pen and rep pen slope settings. Once settled, I will be moving on to TFS vs Top-K/Nucleus sampling and determining if changes are needed. The below settings are workable but likely to change soon.
+_Update (July 21):_ The below are the settings I previously recommended. The settings still work, and I recommend trying them if the default presets do not work for you.
 
 I have been working on finding ideal settings for many of the methods used in this guide. Generation settings are probably the most difficult and yet one of the most impactful of the available ways of influencing outputs in NAI. I currently recommend an approximation of the following, based on the settings recommended by Jarel in v3 Sigurd.
 
@@ -480,7 +480,7 @@ With further testing, I have adjusted to using higher TFS of `0.9-0.995`, simila
 
 > | Setting                  |    Value    |
 > | :----------------------- | :---------: |
-> | Randomness               | 0.55 - 0.65 |
+> | Randomness               | 0.45 - 0.60 |
 > | Top-K Sampling           |  Disabled   |
 > | Nucleus Sampling         |  Disabled   |
 > | Tail Free Sampling (TFS) |  0.9-0.995  |
