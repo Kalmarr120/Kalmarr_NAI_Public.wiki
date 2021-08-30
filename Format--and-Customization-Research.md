@@ -54,7 +54,7 @@
 </details>
 <br>
 
-_Update (August 3, 2021): Most of the research is on hiatus at the moment. I argue that most of the items in this document are effective for Sigurd v3 in general, so even without frequent updates the information is still useful. I expect to be getting back to frequent testing in the next couple of weeks. I have been working on prefixes, particularly the custom prefixes (relevant to Opus tier) and have updated that._
+_Update (August 3 and 29, 2021): Most of the research is on hiatus at the moment. I argue that most of the items in this document are effective for Sigurd v3 in general, so even without frequent updates the information is still useful. I expect to be getting back to frequent testing in the next couple of weeks. I have been working on prefixes, particularly the custom prefixes (relevant to Opus tier) and have updated that. Unfortunately, I have been temporarily displaced due to my suite flooding, which will hopefully be resolved soon. I have made minor updates to the settings in the meantime._
 
 With the introduction of the `prefix` feature, I will need to reassess certain things like `Writing Style` and `Author` in `Author's Note`. The document should be essentially up to date with my most recent findings. I do not know when the next major update will be, due to the release of the prefix feature, but will try to ensure that important discoveries are added._
 
@@ -470,6 +470,8 @@ Testing of regular prose did not yield success for my use case, either with out 
 ### 3.1 Generation Settings
 
 I have tested the new generation setting defaults and I currently recommend `Optimal Whitepaper` primarily. `Vegetables` is also acceptable. `Optimal Whitepaper` provides a good balance of creativity and coherence.
+
+_Updated (August 29, 2021):_ I now recommend removing rep slope, similar to my original settings mentioned below. I have noted that, especially with Optimal Whitepaper, there reaches points where repetition becomes too obvious. Removing slope appears to assist with that problem.
 
 **KALMARR SETTINGS**
 
